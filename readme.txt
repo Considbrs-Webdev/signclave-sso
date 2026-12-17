@@ -2,9 +2,9 @@
 Contributors: considboras
 Tags: sso, saml, ldap, single sign-on, active directory
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,10 @@ These four filters are the public extension API (signatures will not change in p
 `signclave_sso_trust_proxy_headers` remains available for proxy HTTPS detection.
 
 == Changelog ==
+
+= 1.1.3 =
+* Tested on WordPress 7.2.
+* Update prefixed xmlseclibs to 4.0.2, phpseclib to 3.0.59, and constant-time encoding to 3.1.5.
 
 = 1.1.2 =
 * Build the release with Node 24. SAML verification is unchanged.
