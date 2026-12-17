@@ -2,12 +2,19 @@
 
 declare(strict_types=1);
 
-if (! defined('ABSPATH')) {
-    define('ABSPATH', __DIR__ . '/');
+$signclaveArgv = implode(' ', $_SERVER['argv'] ?? []);
+$signclaveIntegration = getenv('SC_INTEGRATION') === '1'
+    || str_contains($signclaveArgv, 'phpunit.integration.xml');
+unset($signclaveArgv);
+
+if ($signclaveIntegration) {
+    return;
 }
 
-if (getenv('SC_INTEGRATION') === '1') {
-    return;
+unset($signclaveIntegration);
+
+if (! defined('ABSPATH')) {
+    define('ABSPATH', __DIR__ . '/');
 }
 
 require dirname(__DIR__) . '/vendor/autoload.php';
